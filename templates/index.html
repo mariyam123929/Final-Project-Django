@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Главная — NewsSite{% endblock %}
+{% block content %}
+<div class="container">
+  <h2>Популярное</h2>
+  <div class="grid">
+    {% for a in popular %}
+      <article class="card">
+        <a href="{% url 'articles:article_detail' a.pk %}">
+          {% if a.image %}
+            <img src="{{ a.image.url }}" alt="{{ a.title }}">
+          {% endif %}
+          <h3>{{ a.title }}</h3>
+        </a>
+        <p class="meta">
+          {{ a.author.username }} • {{ a.created_at|date:"d.m.Y" }}
+        </p>
+      </article>
+    {% empty %}
+      <p>Нет популярных статей.</p>
+    {% endfor %}
+  </div>
+
+  <h2>Последние</h2>
+  <ul class="simple-list">
+    {% for a in latest %}
+      <li>
+        <a href="{% url 'articles:article_detail' a.pk %}">{{ a.title }}</a> —
+        {{ a.author.username }} • {{ a.created_at|date:"d.m.Y" }}
+      </li>
+    {% empty %}
+      <li>Нет статей.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

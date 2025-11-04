@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — NewsSite{% endblock %}
+
+{% block content %}
+<div class="container article-detail">
+    <h1>{{ article.title }}</h1>
+    <p class="meta">
+        Автор: {{ article.author.username }} |
+        {{ article.created_at|date:"d.m.Y" }} |
+        Категория: {{ article.category.name }}
+    </p>
+
+    {% if article.image %}
+        <img src="{{ article.image.url }}" alt="{{ article.title }}" class="article-image">
+    {% endif %}
+
+    <div class="content">
+        {{ article.content|linebreaks }}
+    </div>
+
+    <div class="article-actions">
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'articles:toggle_like' article.pk %}">
+                {% csrf_token %}
+                <button type="submit">👍 {{ article.likes.count }} Лайков</button>
+            </form>
+
+            <form method="post" action="{% url 'articles:toggle_dislike' article.pk %}">
+                {% csrf_token %}
+                <button type="submit">👎 {{ article.dislikes.count }} Дизлайков</button>
+            </form>
+
+            <form method="post" action="{% url 'articles:toggle_bookmark' article.pk %}">
+                {% csrf_token %}
+                <button type="submit">
+                    {% if user in article.bookmarks.all %}
+                        ★ В закладках
+                    {% else %}
+                        ☆ В закладки
+                    {% endif %}
+                </button>
+            </form>
+
+            <form method="post" action="{% url 'articles:rate_article' article.pk %}">
+                {% csrf_token %}
+                <label for="rating">Оценка:</label>
+                <input type="number" name="value" min="1" max="5" value="5" id="rating">
+                <button type="submit">Оценить</button>
+            </form>
+
+            <p>Средний рейтинг: {{ article.rating|floatformat:1 }}</p>
+        {% else %}
+            <a href="{% url 'users:login' %}" class="btn">Войдите, чтобы оценить</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

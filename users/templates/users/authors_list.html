@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Авторы — NewsSite{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Авторы</h1>
+  <div class="authors-grid">
+    {% for author in authors %}
+      <div class="author-card">
+        <h3><a href="{% url 'users:author_detail' author.pk %}">{{ author.username }}</a></h3>
+      </div>
+    {% empty %}
+      <p>Пока нет авторов.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

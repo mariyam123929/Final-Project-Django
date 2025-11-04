@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ author.username }} — Профиль{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Автор: {{ author.username }}</h1>
+  <h2>Статьи:</h2>
+  <ul>
+    {% for article in articles %}
+      <li><a href="{% url 'articles:article_detail' article.pk %}">{{ article.title }}</a></li>
+    {% empty %}
+      <li>У этого автора пока нет статей.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

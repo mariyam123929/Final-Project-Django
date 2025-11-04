@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Статьи — NewsSite{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>{{ title|default:"Все статьи" }}</h1>
+  <div class="article-cards">
+    {% for article in articles %}
+      <div class="article-card">
+        {% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}">{% endif %}
+        <div class="article-body">
+          <h3><a href="{% url 'articles:article_detail' article.pk %}">{{ article.title }}</a></h3>
+          <p class="meta">{{ article.author.username }} • {{ article.created_at|date:"d.m.Y" }} • {{ article.category.name }}</p>
+          <p class="excerpt">{{ article.content|truncatechars:200 }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p>Статей пока нет.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

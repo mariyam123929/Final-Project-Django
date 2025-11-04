@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Профиль — {{ user.username }}{% endblock %}
+{% block content %}
+<div class="container profile-page">
+  <h1>Профиль пользователя: {{ user.username }}</h1>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+
+  <h2>Мои статьи</h2>
+  <ul>
+    {% for article in user.article_set.all %}
+      <li>
+        <a href="{% url 'articles:article_detail' article.pk %}">{{ article.title }}</a>
+        — {{ article.created_at|date:"d.m.Y" }}
+      </li>
+    {% empty %}
+      <li>У вас пока нет статей.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
